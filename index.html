@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Abhijeet Chakraborty | Product Business Analyst</title>
+<meta name="description" content="Product-focused Analyst with experience in AI-driven product workflows and cross-functional delivery.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+    --bg: #ffffff; --bg2: #f8f9fc; --text: #1a1a2e; --text2: #555770;
+    --accent: #2563eb; --accent2: #1e40af; --card: #ffffff; --border: #e5e7eb;
+    --shadow: rgba(0,0,0,0.06); --tag-bg: #eff6ff; --tag-text: #2563eb;
+    --nav-bg: rgba(255,255,255,0.85); --hero-gradient: linear-gradient(135deg, #eff6ff 0%, #f8f9fc 50%, #fef3f2 100%);
+}
+[data-theme="dark"] {
+    --bg: #0f172a; --bg2: #1e293b; --text: #f1f5f9; --text2: #94a3b8;
+    --accent: #60a5fa; --accent2: #93c5fd; --card: #1e293b; --border: #334155;
+    --shadow: rgba(0,0,0,0.3); --tag-bg: #1e3a5f; --tag-text: #93c5fd;
+    --nav-bg: rgba(15,23,42,0.9); --hero-gradient: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #1a1a2e 100%);
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); transition: background 0.4s, color 0.4s; line-height: 1.6; }
+
+/* NAV */
+nav { position: fixed; top: 0; width: 100%; z-index: 100; background: var(--nav-bg); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); transition: all 0.4s; }
+.nav-inner { max-width: 1100px; margin: 0 auto; padding: 0 24px; height: 64px; display: flex; align-items: center; justify-content: space-between; }
+.nav-logo { font-weight: 700; font-size: 18px; color: var(--accent); text-decoration: none; }
+.nav-links { display: flex; gap: 28px; align-items: center; }
+.nav-links a { text-decoration: none; color: var(--text2); font-size: 14px; font-weight: 500; transition: color 0.3s; position: relative; }
+.nav-links a:hover, .nav-links a.active { color: var(--accent); }
+.nav-links a::after { content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 2px; background: var(--accent); transition: width 0.3s; }
+.nav-links a:hover::after { width: 100%; }
+.theme-toggle { background: none; border: 1px solid var(--border); border-radius: 50%; width: 36px; height: 36px; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 18px; transition: all 0.3s; color: var(--text); }
+.theme-toggle:hover { border-color: var(--accent); background: var(--tag-bg); }
+
+/* HERO */
+.hero { min-height: 100vh; display: flex; align-items: center; background: var(--hero-gradient); padding: 100px 24px 60px; transition: background 0.4s; }
+.hero-inner { max-width: 1100px; margin: 0 auto; width: 100%; }
+.hero-badge { display: inline-block; background: var(--tag-bg); color: var(--tag-text); padding: 6px 16px; border-radius: 20px; font-size: 13px; font-weight: 600; margin-bottom: 20px; letter-spacing: 0.5px; }
+.hero h1 { font-size: clamp(36px, 5vw, 56px); font-weight: 800; line-height: 1.15; margin-bottom: 8px; }
+.hero h1 .highlight { color: var(--accent); }
+.typing-container { height: 32px; margin-bottom: 24px; }
+.typing-text { font-family: 'JetBrains Mono', monospace; font-size: 18px; color: var(--accent); font-weight: 500; }
+.typing-cursor { display: inline-block; width: 2px; height: 22px; background: var(--accent); margin-left: 2px; vertical-align: text-bottom; animation: blink 0.8s infinite; }
+@keyframes blink { 0%, 50% { opacity: 1; } 51%, 100% { opacity: 0; } }
+.hero-desc { font-size: 17px; color: var(--text2); max-width: 620px; margin-bottom: 32px; }
+.hero-cta { display: flex; gap: 12px; flex-wrap: wrap; }
+.btn { padding: 12px 28px; border-radius: 8px; font-size: 14px; font-weight: 600; text-decoration: none; transition: all 0.3s; cursor: pointer; border: none; display: inline-flex; align-items: center; gap: 8px; }
+.btn-primary { background: var(--accent); color: #fff; }
+.btn-primary:hover { background: var(--accent2); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(37,99,235,0.3); }
+.btn-outline { background: transparent; border: 2px solid var(--border); color: var(--text); }
+.btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+.hero-stats { display: flex; gap: 40px; margin-top: 48px; }
+.stat { text-align: center; }
+.stat-num { font-size: 28px; font-weight: 800; color: var(--accent); }
+.stat-label { font-size: 12px; color: var(--text2); text-transform: uppercase; letter-spacing: 1px; }
+
+/* SECTIONS */
+section { padding: 80px 24px; }
+section:nth-child(even) { background: var(--bg2); }
+.section-inner { max-width: 1100px; margin: 0 auto; }
+.section-label { font-size: 13px; font-weight: 600; color: var(--accent); text-transform: uppercase; letter-spacing: 2px; margin-bottom: 8px; }
+.section-title { font-size: 32px; font-weight: 700; margin-bottom: 40px; }
+
+/* ABOUT */
+.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+.about-text { font-size: 16px; color: var(--text2); }
+.about-text p { margin-bottom: 16px; }
+.about-info { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.info-card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 16px; transition: all 0.3s; }
+.info-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+.info-card .label { font-size: 11px; color: var(--text2); text-transform: uppercase; letter-spacing: 1px; }
+.info-card .value { font-size: 14px; font-weight: 600; margin-top: 4px; }
+
+/* EXPERIENCE */
+.timeline { position: relative; padding-left: 32px; }
+.timeline::before { content: ''; position: absolute; left: 7px; top: 8px; bottom: 8px; width: 2px; background: var(--border); }
+.timeline-item { position: relative; margin-bottom: 36px; opacity: 0; transform: translateY(20px); transition: all 0.6s ease; }
+.timeline-item.visible { opacity: 1; transform: translateY(0); }
+.timeline-dot { position: absolute; left: -29px; top: 8px; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); border: 3px solid var(--bg); box-shadow: 0 0 0 2px var(--accent); }
+.timeline-date { font-size: 13px; color: var(--accent); font-weight: 600; margin-bottom: 4px; }
+.timeline-role { font-size: 20px; font-weight: 700; }
+.timeline-company { font-size: 15px; color: var(--text2); margin-bottom: 12px; }
+.timeline-points { list-style: none; }
+.timeline-points li { position: relative; padding-left: 18px; margin-bottom: 8px; font-size: 14px; color: var(--text2); }
+.timeline-points li::before { content: ''; position: absolute; left: 0; top: 8px; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); opacity: 0.5; }
+
+/* SKILLS */
+.skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.skill-category { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 24px; transition: all 0.3s; }
+.skill-category:hover { border-color: var(--accent); transform: translateY(-4px); box-shadow: 0 12px 32px var(--shadow); }
+.skill-category h3 { font-size: 16px; font-weight: 700; margin-bottom: 16px; color: var(--accent); }
+.skill-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.skill-tag { background: var(--tag-bg); color: var(--tag-text); padding: 6px 14px; border-radius: 6px; font-size: 13px; font-weight: 500; transition: all 0.2s; }
+.skill-tag:hover { transform: scale(1.05); }
+
+/* EDUCATION */
+.edu-grid { display: grid; gap: 20px; }
+.edu-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 24px; display: flex; justify-content: space-between; align-items: center; transition: all 0.3s; }
+.edu-card:hover { border-color: var(--accent); transform: translateX(4px); }
+.edu-degree { font-size: 18px; font-weight: 700; }
+.edu-school { font-size: 14px; color: var(--text2); margin-top: 2px; }
+.edu-date { font-size: 13px; color: var(--accent); font-weight: 600; white-space: nowrap; }
+
+/* CERTIFICATIONS */
+.cert-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.cert-card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 20px; display: flex; align-items: center; gap: 16px; transition: all 0.3s; }
+.cert-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+.cert-icon { width: 44px; height: 44px; background: var(--tag-bg); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0; }
+.cert-name { font-size: 15px; font-weight: 600; }
+.cert-org { font-size: 12px; color: var(--text2); }
+
+/* EXTRAS */
+.extras-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.extra-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 24px; transition: all 0.3s; }
+.extra-card:hover { border-color: var(--accent); }
+.extra-card h3 { font-size: 16px; font-weight: 700; margin-bottom: 12px; }
+.extra-card ul { list-style: none; }
+.extra-card li { position: relative; padding-left: 18px; margin-bottom: 8px; font-size: 14px; color: var(--text2); }
+.extra-card li::before { content: ''; position: absolute; left: 0; top: 8px; width: 6px; height: 6px; background: var(--accent); border-radius: 50%; }
+
+/* CONTACT */
+.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+.contact-info { display: grid; gap: 20px; }
+.contact-item { display: flex; gap: 16px; align-items: center; }
+.contact-icon { width: 48px; height: 48px; background: var(--tag-bg); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0; }
+.contact-label { font-size: 12px; color: var(--text2); text-transform: uppercase; letter-spacing: 1px; }
+.contact-value { font-size: 15px; font-weight: 600; }
+.contact-value a { color: var(--accent); text-decoration: none; }
+.contact-cta { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 32px; text-align: center; }
+.contact-cta h3 { font-size: 22px; font-weight: 700; margin-bottom: 8px; }
+.contact-cta p { color: var(--text2); margin-bottom: 24px; }
+.contact-cta .btn { width: 100%; justify-content: center; }
+
+/* FOOTER */
+footer { padding: 32px 24px; border-top: 1px solid var(--border); text-align: center; font-size: 13px; color: var(--text2); background: var(--bg); }
+
+/* SCROLL ANIMATIONS */
+.fade-in { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease; }
+.fade-in.visible { opacity: 1; transform: translateY(0); }
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .nav-links a:not(.theme-toggle-wrap) { display: none; }
+    .about-grid, .contact-grid, .extras-grid, .cert-grid { grid-template-columns: 1fr; }
+    .skills-grid { grid-template-columns: 1fr; }
+    .hero-stats { gap: 24px; }
+    .edu-card { flex-direction: column; align-items: flex-start; gap: 8px; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+    <div class="nav-inner">
+        <a href="#hero" class="nav-logo">AC</a>
+        <div class="nav-links">
+            <a href="#about">About</a>
+            <a href="#experience">Experience</a>
+            <a href="#skills">Skills</a>
+            <a href="#education">Education</a>
+            <a href="#contact">Contact</a>
+            <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme">
+                <span id="themeIcon">&#9789;</span>
+            </button>
+        </div>
+    </div>
+</nav>
+
+<section class="hero" id="hero">
+    <div class="hero-inner">
+        <span class="hero-badge">Open to Opportunities</span>
+        <h1>Hi, I'm <span class="highlight">Abhijeet</span><br>Chakraborty</h1>
+        <div class="typing-container">
+            <span class="typing-text" id="typingText"></span><span class="typing-cursor"></span>
+        </div>
+        <p class="hero-desc">Product-focused Analyst with experience in AI-driven product workflows and cross-functional delivery. Currently at EY GDS, working with engineering and data teams to define requirements, measure product KPIs, and improve AI retrieval fidelity.</p>
+        <div class="hero-cta">
+            <a href="#contact" class="btn btn-primary">Get in Touch</a>
+            <a href="#experience" class="btn btn-outline">View My Work</a>
+        </div>
+        <div class="hero-stats">
+            <div class="stat"><div class="stat-num">3+</div><div class="stat-label">Years Experience</div></div>
+            <div class="stat"><div class="stat-num">AI</div><div class="stat-label">Product Focus</div></div>
+            <div class="stat"><div class="stat-num">MBA</div><div class="stat-label">TAPMI, Manipal</div></div>
+        </div>
+    </div>
+</section>
+
+<section id="about">
+    <div class="section-inner fade-in">
+        <div class="section-label">About Me</div>
+        <div class="section-title">Turning User Insights into Scalable Products</div>
+        <div class="about-grid">
+            <div class="about-text">
+                <p>I'm a Product Business Analyst at EY GDS working on the Competitive Edge Platform -- an AI-driven insights platform serving enterprise clients. I act as a proxy Product Manager, partnering with engineering and data science teams to translate complex business needs into shipped product features.</p>
+                <p>My background bridges technical and business domains: a B.Tech in Civil Engineering, an MBA from TAPMI Manipal, and hands-on experience across construction, sales, and now AI-powered enterprise products. I'm seeking Associate PM / PM roles where I can drive product strategy and delivery at scale.</p>
+            </div>
+            <div class="about-info">
+                <div class="info-card"><div class="label">Location</div><div class="value">Noida / Delhi NCR</div></div>
+                <div class="info-card"><div class="label">Current Role</div><div class="value">Product BA at EY GDS</div></div>
+                <div class="info-card"><div class="label">Focus Area</div><div class="value">AI Products & PM</div></div>
+                <div class="info-card"><div class="label">Education</div><div class="value">MBA, TAPMI Manipal</div></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="experience">
+    <div class="section-inner fade-in">
+        <div class="section-label">Experience</div>
+        <div class="section-title">Where I've Worked</div>
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-date">July 2024 - Present</div>
+                <div class="timeline-role">Product Business Analyst</div>
+                <div class="timeline-company">EY GDS -- Competitive Edge Platform</div>
+                <ul class="timeline-points">
+                    <li>Acted as proxy Product Manager for an AI-driven insights platform, working with cross-functional dev teams to translate business requirements into product features.</li>
+                    <li>Designed and tracked KPIs to measure product adoption, retrieval accuracy, and user satisfaction.</li>
+                    <li>Led requirement workshops with stakeholders to define scope across company financials, M&A, and strategic reporting modules.</li>
+                    <li>Partnered with engineers and data scientists to improve RAG-based retrieval accuracy, enhancing model faithfulness and correctness.</li>
+                    <li>Drove UAT cycles and aligned with leadership for release go/no-go decisions.</li>
+                </ul>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-date">Oct 2020 - Jul 2022</div>
+                <div class="timeline-role">Customer Technical Support (Sales / Site Support)</div>
+                <div class="timeline-company">JK Cement Ltd.</div>
+                <ul class="timeline-points">
+                    <li>Conducted on-site quality checks and technical support for construction projects; built trust with architects, engineers, and dealers.</li>
+                    <li>Drove dealer acquisition (20+ new dealers), contributing to ~35% district revenue growth and boosted premium product sales by ~120% in a targeted month.</li>
+                </ul>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-date">Apr 2019 - Apr 2020</div>
+                <div class="timeline-role">Site Engineer / Project Support</div>
+                <div class="timeline-company">Dearch Designs Pvt. Ltd.</div>
+                <ul class="timeline-points">
+                    <li>Managed project workflows and quality checks; improved productivity through process changes and ensured on-time deliveries.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="skills">
+    <div class="section-inner fade-in">
+        <div class="section-label">Skills</div>
+        <div class="section-title">What I Bring to the Table</div>
+        <div class="skills-grid">
+            <div class="skill-category">
+                <h3>Product</h3>
+                <div class="skill-tags">
+                    <span class="skill-tag">User Stories</span>
+                    <span class="skill-tag">Roadmapping</span>
+                    <span class="skill-tag">KPI Dashboards</span>
+                    <span class="skill-tag">UAT</span>
+                    <span class="skill-tag">Stakeholder Mgmt</span>
+                    <span class="skill-tag">Requirement Workshops</span>
+                </div>
+            </div>
+            <div class="skill-category">
+                <h3>Tech / Analytical</h3>
+                <div class="skill-tags">
+                    <span class="skill-tag">RAG Evaluation</span>
+                    <span class="skill-tag">Prompt Engineering</span>
+                    <span class="skill-tag">Data Analysis</span>
+                    <span class="skill-tag">UX Feedback Loops</span>
+                    <span class="skill-tag">AI Workflows</span>
+                </div>
+            </div>
+            <div class="skill-category">
+                <h3>Tools</h3>
+                <div class="skill-tags">
+                    <span class="skill-tag">Excel</span>
+                    <span class="skill-tag">SQL</span>
+                    <span class="skill-tag">Prototyping</span>
+                    <span class="skill-tag">Jira / Agile</span>
+                    <span class="skill-tag">SAFe</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="education">
+    <div class="section-inner fade-in">
+        <div class="section-label">Education</div>
+        <div class="section-title">Academic Background</div>
+        <div class="edu-grid">
+            <div class="edu-card">
+                <div><div class="edu-degree">Master of Business Administration</div><div class="edu-school">T.A. Pai Management Institute (TAPMI), Manipal</div></div>
+                <div class="edu-date">Aug 2022 - Mar 2024</div>
+            </div>
+            <div class="edu-card">
+                <div><div class="edu-degree">B.Tech (Civil Engineering)</div><div class="edu-school">ABES Engineering College, Ghaziabad</div></div>
+                <div class="edu-date">Jul 2014 - May 2018</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="certifications">
+    <div class="section-inner fade-in">
+        <div class="section-label">Certifications</div>
+        <div class="section-title">Professional Credentials</div>
+        <div class="cert-grid">
+            <div class="cert-card">
+                <div class="cert-icon">&#9733;</div>
+                <div><div class="cert-name">Certified SAFe 6 Agilist</div><div class="cert-org">Scaled Agile, Inc.</div></div>
+            </div>
+            <div class="cert-card">
+                <div class="cert-icon">&#9733;</div>
+                <div><div class="cert-name">ECBA Certified</div><div class="cert-org">International Institute of Business Analysis (IIBA)</div></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="extras">
+    <div class="section-inner fade-in">
+        <div class="section-label">Beyond Work</div>
+        <div class="section-title">Achievements & Activities</div>
+        <div class="extras-grid">
+            <div class="extra-card">
+                <h3>Leadership & Campus</h3>
+                <ul>
+                    <li>Managed Summer Internship recruitment & supported placement/industry engagement at TAPMI (Placement Committee).</li>
+                    <li>Organized logistics for TAPMI's annual conclave "DISHA" (150+ guests).</li>
+                </ul>
+            </div>
+            <div class="extra-card">
+                <h3>Community</h3>
+                <ul>
+                    <li>Robin Hood Army (Ghaziabad) -- Point of Contact (2019-2021). Coordinated food distribution drives to serve underprivileged communities.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="contact">
+    <div class="section-inner fade-in">
+        <div class="section-label">Contact</div>
+        <div class="section-title">Let's Connect</div>
+        <div class="contact-grid">
+            <div class="contact-info">
+                <div class="contact-item">
+                    <div class="contact-icon">&#9993;</div>
+                    <div><div class="contact-label">Email</div><div class="contact-value"><a href="mailto:chakrabrty.abhijeet@gmail.com">chakrabrty.abhijeet@gmail.com</a></div></div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">&#9742;</div>
+                    <div><div class="contact-label">Phone</div><div class="contact-value"><a href="tel:+919634802036">+91 9634802036</a></div></div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">&#9906;</div>
+                    <div><div class="contact-label">Location</div><div class="contact-value">Noida / Delhi NCR, India</div></div>
+                </div>
+            </div>
+            <div class="contact-cta">
+                <h3>Looking for a Product Mind?</h3>
+                <p>I'm actively exploring Associate PM / PM roles where I can drive product strategy, own roadmaps, and ship features that matter.</p>
+                <a href="mailto:chakrabrty.abhijeet@gmail.com" class="btn btn-primary">Send Me an Email</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <p>&copy; 2026 Abhijeet Chakraborty. Built with purpose.</p>
+</footer>
+
+<script>
+// TYPING EFFECT
+const phrases = [
+    'Product Business Analyst',
+    'AI Product Workflows',
+    'Cross-Functional Delivery',
+    'Seeking PM Opportunities'
+];
+let phraseIdx = 0, charIdx = 0, deleting = false;
+const typingEl = document.getElementById('typingText');
+
+function type() {
+    const current = phrases[phraseIdx];
+    if (!deleting) {
+        typingEl.textContent = current.substring(0, charIdx + 1);
+        charIdx++;
+        if (charIdx === current.length) {
+            setTimeout(() => { deleting = true; type(); }, 2000);
+            return;
+        }
+        setTimeout(type, 60);
+    } else {
+        typingEl.textContent = current.substring(0, charIdx - 1);
+        charIdx--;
+        if (charIdx === 0) {
+            deleting = false;
+            phraseIdx = (phraseIdx + 1) % phrases.length;
+            setTimeout(type, 400);
+            return;
+        }
+        setTimeout(type, 30);
+    }
+}
+type();
+
+// THEME TOGGLE
+function toggleTheme() {
+    const html = document.documentElement;
+    const current = html.getAttribute('data-theme');
+    const next = current === 'dark' ? 'light' : 'dark';
+    html.setAttribute('data-theme', next);
+    document.getElementById('themeIcon').innerHTML = next === 'dark' ? '&#9788;' : '&#9789;';
+    localStorage.setItem('theme', next);
+}
+(function() {
+    const saved = localStorage.getItem('theme');
+    if (saved) {
+        document.documentElement.setAttribute('data-theme', saved);
+        document.getElementById('themeIcon').innerHTML = saved === 'dark' ? '&#9788;' : '&#9789;';
+    }
+})();
+
+// SCROLL ANIMATIONS
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+    });
+}, { threshold: 0.1 });
+document.querySelectorAll('.fade-in, .timeline-item').forEach(el => observer.observe(el));
+
+// ACTIVE NAV LINK
+const sections = document.querySelectorAll('section[id]');
+window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(sec => {
+        if (window.scrollY >= sec.offsetTop - 100) current = sec.getAttribute('id');
+    });
+    document.querySelectorAll('.nav-links a').forEach(a => {
+        a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+    });
+});
+</script>
+</body>
+</html>
